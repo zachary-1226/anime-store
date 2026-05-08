@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contacto - Figure Collection Shop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            /* Opcional: Centrar el contenido verticalmente si es una página corta */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            flex-grow: 1; /* Permite que el contenedor crezca en el centro */
+        }
+        
+        h1 { 
+            color: #222; 
+            margin-bottom: 25px; 
+            font-size: 2.5em;
+        }
+        
+        .info {
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info p {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .info strong {
+            color: #222;
+            font-weight: 600;
+        }
+        
+        .volver {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: #ffcc00; /* Color de acento de tu tienda */
+            color: #222;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .volver:hover {
+            background-color: #e6b800;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Puedes contactarnos!</h1>
+        
+        <p>
+            ¡Estamos aquí para ayudarte con cualquier pregunta sobre pedidos, figuras, o coleccionismo!
+        </p>
+        
+        <div class="info">
+            <p>
+                <strong>Correo Electrónico:</strong> soporte@figurecollection.cl
+            </p>
+            <p>
+                <strong>Teléfono:</strong> +56 9 1234 5678 (Lunes a Viernes, 9:00 - 18:00)
+            </p>
+            <p>
+                <strong>Dirección de Oficinas:</strong> Ciudad de las Figuritas - Santiago, Chile.
+            </p>
+        </div>
+        
+        <a href="{% url 'pagina_principal' %}" class="volver">Volver al Inicio</a>
+    </div>
+</body>
+</html>

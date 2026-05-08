@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ producto.nombre }} - Figure Collection Shop</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* FONDO AGREGADO */
+            background-image: url("{% static 'productos/FONDO.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* FIN FONDO */
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        .main-wrapper {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .volver {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 25px;
+            background-color: #ffcc00;
+            color: #222;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .volver:hover {
+            background-color: #e6b800;
+            transform: translateY(-2px);
+        }
+
+        .product-container {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.95); /* Opacidad para que se vea el fondo */
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .image-section {
+            flex: 1.2;
+            padding: 30px;
+            text-align: center;
+            background-color: #fcfcfc;
+            border-right: 1px solid #eee;
+        }
+        .image-section img {
+            max-width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .details-section {
+            flex: 2;
+            padding: 40px;
+        }
+        h1 {
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #222;
+            line-height: 1.1;
+        }
+        .category {
+            font-size: 1.1em;
+            color: #777;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price-stock-area {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price {
+            font-size: 3.5em;
+            font-weight: 800;
+            color: #ffcc00;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            line-height: 1;
+        }
+        .stock {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #2ecc71;
+        }
+        .stock.low {
+            color: #e74c3c;
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            background-color: #222;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+        }
+        .btn-buy:hover {
+            background-color: #ffcc00;
+            color: #222;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        .btn-buy.disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            color: #666;
+            transform: none;
+        }
+
+        .description-box h2 {
+            font-size: 1.8em;
+            color: #222;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .description-box p {
+            line-height: 1.7;
+            color: #555;
+            text-align: justify;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 900px) {
+            .product-container {
+                flex-direction: column;
+            }
+            .details-section, .image-section {
+                padding: 20px;
+            }
+            .image-section img {
+                max-height: 400px;
+            }
+            h1 {
+                font-size: 2.2em;
+            }
+            .price-stock-area {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .price {
+                margin-bottom: 10px;
+                font-size: 2.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        
+        <a href="{% url 'category1' %}" class="volver">← Volver al Catálogo</a>
+
+        <div class="product-container">
+            
+            <div class="image-section">
+                <img src="{% static 'productos/' %}{{ producto.imagen_static }}" alt="{{ producto.nombre }}">
+            </div>
+
+            <div class="details-section">
+                <h1>{{ producto.nombre }}</h1>
+                <p class="category">Categoría: {{ producto.categoria.nombre }}</p>
+
+                <div class="price-stock-area">
+                    <span class="price">${{ producto.precio }}</span>
+                    
+                    {% if producto.stock > 0 %}
+                        {% if producto.stock <= 5 %}
+                            <p class="stock low">⚠️ ¡Apresúrate! Sólo quedan **{{ producto.stock }} unidades**.</p>
+                        {% else %}
+                            <p class="stock">✅ En Stock: **{{ producto.stock }} unidades**</p>
+                        {% endif %}
+                    {% else %}
+                        <p class="stock low">❌ AGOTADO TEMPORALMENTE</p>
+                    {% endif %}
+                </div>
+
+                {% if producto.stock > 0 %}
+                    <a href="#" class="btn-buy">🛒 AÑADIR AL CARRITO</a>
+                {% else %}
+                    <a href="#" class="btn-buy disabled">SIN STOCK</a>
+                {% endif %}
+                
+                <div class="description-box" style="margin-top: 40px;">
+                    <h2>Información de la Figura</h2>
+                    <p>{{ producto.descripcion }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

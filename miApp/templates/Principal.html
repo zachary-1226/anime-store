@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figure Collection Shop - Inicio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background-color: #222;
+            padding: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            color: #ffcc00;
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 2px;
+        }
+        
+        /* NUEVO: Estilo para el mensaje de Akira Toriyama */
+        .header p.subtitle {
+            font-size: 1.2em;
+            color: #ccc;
+            margin: 10px 0 0;
+        }
+
+        .nav {
+            margin-top: 15px;
+        }
+        
+        .nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #ffcc00;
+        }
+
+        .page-content {
+            background-image: url("{% static 'productos/FONDO.jpg' %}");
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 80vh;
+            padding-bottom: 50px;
+            background-blend-mode: overlay; /* Oscurece ligeramente la imagen de fondo */
+        }
+        
+        .random-gallery {
+            max-width: 1200px;
+            margin: 0px auto 50px;
+            padding: 20px;
+        }
+
+        /* CAMBIADO: Título más simple */
+        .gallery-title {
+            font-size: 2.5em;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ffcc00;
+            display: inline-block;
+            padding-bottom: 10px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            color: #222;
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background-color: white;
+            border-bottom: 3px solid #f0f0f0;
+        }
+
+        .product-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-info h3 {
+            margin: 0;
+            font-size: 1.2em;
+            color: #222;
+        }
+        
+        /* ESTILO BOTÓN VER FIGURAS DBZ */
+        .btn-dbz {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: #e74c3c; /* Color DBZ/Goku */
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.3em;
+            border-radius: 5px;
+            margin-top: 40px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            text-transform: uppercase;
+        }
+        
+        .btn-dbz:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Figure Collection Shop</h1>
+        <p class="subtitle">Figuras de la Obra del Maestro Akira Toriyama</p>
+        <div class="nav">
+            <a href="{% url 'pagina_principal' %}">Inicio</a>
+            <a href="{% url 'category1' %}">Figuras de Acción</a>
+            <a href="{% url 'contacto' %}">Contacto</a>
+        </div>
+    </div>
+    
+    <div class="page-content">
+        
+        <a href="{% url 'category1' %}" class="btn-dbz">Ver Figuras DBZ</a>
+
+        <div class="random-gallery">
+            <h2 class="gallery-title">Novedades</h2>
+            <div class="gallery-grid">
+                {% for producto in productos|slice:":4" %}
+                    <a href="{% url 'detalle_producto' pk=producto.id %}" class="product-card">
+                        <img src="{% static 'productos/' %}{{ producto.imagen_static }}" alt="{{ producto.nombre }}">
+                        <div class="product-info">
+                            <h3>{{ producto.nombre }}</h3>
+                        </div>
+                    </a>
+                {% empty %}
+                    <p style="color: white; background-color: rgba(0,0,0,0.7); padding: 10px;">No hay productos disponibles para mostrar en Novedades.</p>
+                {% endfor %}
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>

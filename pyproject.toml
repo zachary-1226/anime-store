@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anime-store"
+version = "1.0.0"
+description = "Zachary's personal anime store and product showcase system."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Zachary" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Django",
+]
+dependencies = [
+    "Django>=5.2.7",
+]
+
+[project.scripts]
+start = "python run_store.py runserver"
